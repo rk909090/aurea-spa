@@ -31,10 +31,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-admin_header('Ganti password', $admin);
+admin_header('Ganti password', $admin, 'password');
 ?>
 <section class="panel narrow">
-  <h1>Ganti password</h1>
+  <p class="muted">Gunakan minimal 12 karakter, sebaiknya gabungan kata yang mudah Anda ingat tapi sulit ditebak orang lain.</p>
   <?php if ($error): ?><p class="alert" role="alert"><?= e($error) ?></p><?php endif; ?>
   <form method="post" class="stack">
     <?= csrf_field() ?>

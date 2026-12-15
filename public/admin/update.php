@@ -15,8 +15,8 @@ if ($id > 0 && array_key_exists($status, LEAD_STATUSES)) {
     flash("Lead #$id disimpan.");
 }
 
-// Only return to the dashboard with its own query string (no open redirect).
+// Only return to the leads list with its own query string (no open redirect).
 $back = (string)($_POST['back'] ?? '');
 parse_str($back, $q);
-header('Location: /admin/?' . http_build_query($q) . "#top");
+header('Location: /admin/leads.php?' . http_build_query($q) . "#top");
 exit;

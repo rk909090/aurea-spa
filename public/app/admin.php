@@ -136,37 +136,89 @@ function flash(?string $msg = null): ?string
     return $m;
 }
 
-function admin_header(string $title, ?array $admin = null): void
+function admin_header(string $title, ?array $admin = null, string $active = ''): void
 {
     $flash = $admin ? flash() : null;
+    $GLOBALS['aurea_sidebar'] = (bool)$admin;
+    $counts = [];
+    $total = 0;
+    if ($admin) {
+        foreach (db()->query('SELECT status, COUNT(*) n FROM leads GROUP BY status') as $r) {
+            $counts[$r['status']] = (int)$r['n'];
+            $total += (int)$r['n'];
+        }
+    }
+    $curStatus = $active === 'leads' ? (string)($_GET['status'] ?? '') : null;
+    $item = static function (string $href, string $icon, string $label, bool $on, string $badge = '', string $extra = ''): string {
+        return '<a href="' . e($href) . '"' . ($on ? ' class="on" aria-current="page"' : '') . $extra . '>'
+            . '<svg class="ic" aria-hidden="true"><use href="#i-' . $icon . '"/></svg><span>' . e($label) . '</span>'
+            . ($badge !== '' ? '<b class="badge">' . e($badge) . '</b>' : '') . '</a>';
+    };
     ?><!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7f5f0">
   <title><?= e($title) ?> · Admin AUREA</title>
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/admin/admin.css?v=4">
+  <link rel="stylesheet" href="/admin/admin.css?v=5">
 </head>
 <body class="<?= $admin ? 'is-auth' : 'is-guest' ?>">
 <?php if ($admin): ?>
-<header class="topbar">
-  <a class="brand" href="/admin/"><img src="/assets/img/emblem-96.png" width="34" height="34" alt=""><span>AUREA <small>Admin</small></span></a>
-  <nav>
-    <a href="/admin/">Leads</a>
-    <a href="/admin/password.php">Ganti password</a>
-    <a href="/" target="_blank" rel="noopener">Lihat situs</a>
-    <form method="post" action="/admin/logout.php"><?= csrf_field() ?><button type="submit" class="linkish">Keluar (<?= e($admin['username']) ?>)</button></form>
-  </nav>
-</header>
-<?php endif; ?>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m16 7 3 3"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+<div class="layout">
+  <header class="mobilebar">
+    <button type="button" class="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Buka menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="/admin/"><img src="/assets/img/emblem-96.png" width="30" height="30" alt=""><span>AUREA <small>Admin</small></span></a>
+  </header>
+  <aside class="sidebar" id="sidebar" aria-label="Menu admin">
+    <div class="side-top">
+      <a class="brand" href="/admin/"><img src="/assets/img/emblem-96.png" width="36" height="36" alt=""><span>AUREA <small>Admin</small></span></a>
+      <button type="button" class="close-btn" aria-label="Tutup menu"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav class="side-nav">
+      <p class="side-label">Menu</p>
+      <?= $item('/admin/', 'grid', 'Dashboard', $active === 'dashboard') ?>
+      <?= $item('/admin/leads.php', 'inbox', 'Semua leads', $curStatus === '', $total ? (string)$total : '') ?>
+      <div class="sub">
+        <?php foreach (LEAD_STATUSES as $k => $v): ?>
+          <?= $item('/admin/leads.php?status=' . $k, 'dot', $v, $curStatus === $k, (string)($counts[$k] ?? 0), ' data-st="' . e($k) . '"') ?>
+        <?php endforeach; ?>
+      </div>
+      <?= $item('/admin/export.php', 'download', 'Ekspor CSV', false) ?>
+      <p class="side-label">Akun</p>
+      <?= $item('/admin/password.php', 'key', 'Ganti password', $active === 'password') ?>
+      <?= $item('/', 'external', 'Lihat situs', false, '', ' target="_blank" rel="noopener"') ?>
+    </nav>
+    <div class="side-foot">
+      <span class="avatar" aria-hidden="true"><?= e(strtoupper(substr($admin['username'], 0, 1))) ?></span>
+      <span class="who"><small>Masuk sebagai</small><?= e($admin['username']) ?></span>
+      <form method="post" action="/admin/logout.php"><?= csrf_field() ?><button type="submit" class="icon-btn" title="Keluar" aria-label="Keluar"><svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg></button></form>
+    </div>
+  </aside>
+  <div class="scrim" hidden></div>
+  <main class="content" id="top">
+    <h1 class="page-title"><?= e($title) ?></h1>
+<?php else: ?>
 <main class="container">
+<?php endif; ?>
 <?php if ($flash): ?><p class="flash" role="status"><?= e($flash) ?></p><?php endif; ?>
 <?php
 }
 
 function admin_footer(): void
 {
-    echo "\n</main>\n<script src=\"/admin/admin.js?v=1\" defer></script>\n</body>\n</html>\n";
+    echo "\n</main>\n" . (!empty($GLOBALS['aurea_sidebar']) ? "</div>\n" : '') . "<script src=\"/admin/admin.js?v=2\" defer></script>\n</body>\n</html>\n";
 }

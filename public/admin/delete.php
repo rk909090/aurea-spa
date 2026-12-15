@@ -12,5 +12,5 @@ if ($id > 0) {
 }
 $back = (string)($_POST['back'] ?? '');
 parse_str($back, $q);
-header('Location: /admin/?' . http_build_query($q));
+header('Location: /admin/leads.php?' . http_build_query($q));
 exit;
