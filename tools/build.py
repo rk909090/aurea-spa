@@ -247,6 +247,32 @@ def llms_txt(updated):
     return "\n".join(lines)
 
 
+def head_block() -> str:
+    """GTM + search-engine verification tags, placed high in <head> of every public page."""
+    site = DATA.get("site", {})
+    out = []
+    ver_ = site.get("verification", {})
+    if ver_.get("google"):
+        out.append(f'<meta name="google-site-verification" content="{e(ver_["google"])}">')
+    if ver_.get("bing"):
+        out.append(f'<meta name="msvalidate.01" content="{e(ver_["bing"])}">')
+    if site.get("gtm"):
+        out.append(f'<script src="/assets/js/analytics.js?v={ver(PUB / "assets/js/analytics.js")}"></script>')
+        out.append(f'<script async src="https://www.googletagmanager.com/gtm.js?id={e(site["gtm"])}"></script>')
+    return "\n  ".join(out)
+
+
+def put_head_block(html: str) -> str:
+    block = f"<!--BUILD:head-->{head_block()}<!--/BUILD:head-->"
+    pat = re.compile(r"<!--BUILD:head-->.*?<!--/BUILD:head-->", re.S)
+    if pat.search(html):
+        return pat.sub(lambda m: block, html)
+    vp = re.search(r'<meta name="viewport"[^>]*>\n', html)
+    if not vp:
+        raise SystemExit("viewport meta not found")
+    return html[:vp.end()] + "  " + block + "\n" + html[vp.end():]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", help="tanggal pembaruan (YYYY-MM-DD), default hari ini")
@@ -271,6 +297,7 @@ def main():
         if not pat.search(s):
             raise SystemExit(f"marker BUILD:{name} not found in index.html")
         s = pat.sub(lambda m: f"<!--BUILD:{name}-->{content}<!--/BUILD:{name}-->", s)
+    s = put_head_block(s)
     idx.write_text(s, encoding="utf-8")
 
     # Same catalogue for the PHP backend (server-side price lookup for leads)
@@ -281,7 +308,12 @@ def main():
     for page in ("privasi.html", "404.html"):
         fp = PUB / page
         t = re.sub(r'/assets/css/style\.css(\?v=\w+)?"', f'/assets/css/style.css?v={css_v}"', fp.read_text(encoding="utf-8"))
-        fp.write_text(t, encoding="utf-8")
+        fp.write_text(put_head_block(t), encoding="utf-8")
+
+    # IndexNow key file (lets Bing, Yandex, Seznam, Naver... be pinged on updates)
+    key = DATA.get("site", {}).get("indexnow_key", "")
+    if key:
+        (PUB / f"{key}.txt").write_text(key, encoding="utf-8")
 
     (PUB / "llms.txt").write_text(llms_txt(updated), encoding="utf-8")
     pages = [("/", "1.0"), ("/privasi.html", "0.3")]

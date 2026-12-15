@@ -53,6 +53,16 @@
     try { sessionStorage.setItem(ATTR_KEY, JSON.stringify(a)); } catch (e) { /* ignore */ }
   })();
 
+  /* ---------------- analytics events for GTM / GA4 (no personal data) ---------------- */
+  function dl(eventName, params) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      var o = { event: eventName };
+      for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) o[k] = params[k];
+      window.dataLayer.push(o);
+    } catch (e) { /* analytics must never break the page */ }
+  }
+
   /* ---------------- click tracking (no personal data) ---------------- */
   function track(source, pkg, dur) {
     var body = JSON.stringify({ source: source || "", package: pkg || "", duration: dur || "", attr: getAttr() });
@@ -80,6 +90,8 @@
       pkg = PROMO.id;
     }
     track(src, pkg, dur);
+    var pk = findPkg(pkg);
+    dl("click_whatsapp", { link_location: src, package_id: pkg || "(none)", package_name: pk ? pk.name : "(none)", package_option: dur || "(none)" });
   });
 
   /* ---------------- signature cards: duration switch ---------------- */
@@ -172,7 +184,15 @@
 
   if (form) {
     buildPkgSelect();
-    selPkg.addEventListener("change", function () { buildDurSelect(0); });
+    var pickedFrom = "form";
+    function pickedEvent() {
+      var p = findPkg(selPkg.value);
+      if (!p) return;
+      var o = p.options[+selDur.value || 0] || {};
+      dl("select_package", { package_id: p.id, package_name: p.name, package_option: o.dur || "(none)", select_method: pickedFrom });
+      pickedFrom = "form";
+    }
+    selPkg.addEventListener("change", function () { buildDurSelect(0); pickedEvent(); });
     selDur.addEventListener("change", updateSummary);
 
     var now = new Date();
@@ -186,6 +206,8 @@
       if (!findPkg(id)) return;
       selPkg.value = id;
       buildDurSelect(+a.getAttribute("data-k") || 0);
+      pickedFrom = "card";
+      pickedEvent();
     });
 
     form.addEventListener("input", function (e) { if (e.target.classList) e.target.classList.remove("invalid"); });
@@ -254,11 +276,29 @@
       if (f.catatan.value.trim()) lines.push("", "*Catatan*", f.catatan.value.trim());
       lines.push("", "Mohon info ketersediaan terapis & total biaya (termasuk transport) ya kak 🙏");
 
+      dl("generate_lead", {
+        currency: "IDR",
+        value: o.price != null ? o.price : 0,
+        package_id: p.id,
+        package_name: p.name,
+        package_option: o.dur || "(none)",
+        lead_source: "form_whatsapp"
+      });
+
       var url = waLink(lines.join("\n"));
       var win = window.open(url, "_blank", "noopener");
       if (!win) window.location.href = url;
     });
   }
+
+  /* ---------------- FAQ: which questions people open ---------------- */
+  document.querySelectorAll(".faq details").forEach(function (det) {
+    det.addEventListener("toggle", function () {
+      if (!det.open) return;
+      var q = det.querySelector("summary");
+      dl("faq_open", { faq_question: q ? q.textContent.trim().slice(0, 100) : "" });
+    });
+  });
 
   /* ---------------- UI: header, mobile bar, reveal ---------------- */
   var header = document.querySelector(".site-header");

@@ -2,7 +2,10 @@
   "_note": "SATU-SATUNYA sumber data harga & FAQ. Setelah mengubah file ini jalankan: python tools/build.py",
   "business": {
     "name": "AUREA Home Spa",
-    "alternateName": ["AUREA Homecare Massage", "Aurea Homecare"],
+    "alternateName": [
+      "AUREA Homecare Massage",
+      "Aurea Homecare"
+    ],
     "slogan": "Relax • Refresh • Rejuvenate",
     "url": "https://aureaspa.my.id/",
     "whatsapp": "628139352322",
@@ -10,71 +13,288 @@
     "phoneIntl": "+628139352322",
     "description": "AUREA Home Spa adalah layanan pijat dan perawatan spa panggilan (homecare massage): terapis datang ke rumah pelanggan. Tersedia Full Body Massage, paket Signature (kombinasi pijat, scrub, totok wajah, masker, refleksi kaki, head massage, back massage, kerokan), paket ibu hamil, ibu nifas, anak usia 3–10 tahun, dan bayi. Reservasi melalui WhatsApp 0813-9352-322."
   },
+  "site": {
+    "gtm": "GTM-KQ7B4RQN",
+    "verification": {
+      "google": "",
+      "bing": ""
+    },
+    "indexnow_key": "a1ed3b379553638b434eb9a5151c787f"
+  },
   "promo": {
     "id": "promo-fbm",
     "name": "Promo Full Body Massage",
-    "items": ["Full Body Massage"],
+    "items": [
+      "Full Body Massage"
+    ],
     "price": 100000,
     "durNote": "Durasi dikonfirmasi admin"
   },
   "signature": [
-    { "id": "diamond", "name": "Paket Diamond", "img": "mask", "badge": "4 perawatan",
-      "items": ["Full Body Massage", "Scrub", "Totok Wajah", "Masker"],
-      "options": [{ "dur": "2 jam", "minutes": 120, "price": 180000 }, { "dur": "2,5 jam", "minutes": 150, "price": 200000 }] },
-    { "id": "silver", "name": "Paket Silver", "img": "scrub",
-      "items": ["Full Body Massage", "Scrub", "Totok Wajah"],
-      "options": [{ "dur": "2 jam", "minutes": 120, "price": 160000 }, { "dur": "2,5 jam", "minutes": 150, "price": 175000 }] },
-    { "id": "titanium", "name": "Paket Titanium", "img": "kerokan", "badge": "4 perawatan",
-      "items": ["Full Body Massage", "Scrub", "Kerokan", "Totok Wajah"],
-      "options": [{ "dur": "2 jam", "minutes": 120, "price": 150000 }, { "dur": "2,5 jam", "minutes": 150, "price": 175000 }] },
-    { "id": "kuningan", "name": "Paket Kuningan", "img": "back", "badge": "Mulai 130rb",
-      "items": ["Full Body Massage", "Back Massage"],
-      "options": [{ "dur": "1,5 jam", "minutes": 90, "price": 130000 }, { "dur": "2 jam", "minutes": 120, "price": 150000 }] },
-    { "id": "keemasan", "name": "Paket Keemasan", "img": "head", "badge": "Mulai 130rb",
-      "items": ["Full Body Massage", "Head Massage", "Totok Wajah"],
-      "options": [{ "dur": "1,5 jam", "minutes": 90, "price": 130000 }, { "dur": "2 jam", "minutes": 120, "price": 150000 }] },
-    { "id": "berlian", "name": "Paket Berlian", "img": "reflexology", "badge": "4 perawatan",
-      "items": ["Full Body Massage", "Refleksi Kaki", "Totok Wajah", "Masker"],
-      "options": [{ "dur": "1,5 jam", "minutes": 90, "price": 160000 }, { "dur": "2 jam", "minutes": 120, "price": 180000 }, { "dur": "2,5 jam", "minutes": 150, "price": 200000 }] }
+    {
+      "id": "diamond",
+      "name": "Paket Diamond",
+      "img": "mask",
+      "badge": "4 perawatan",
+      "items": [
+        "Full Body Massage",
+        "Scrub",
+        "Totok Wajah",
+        "Masker"
+      ],
+      "options": [
+        {
+          "dur": "2 jam",
+          "minutes": 120,
+          "price": 180000
+        },
+        {
+          "dur": "2,5 jam",
+          "minutes": 150,
+          "price": 200000
+        }
+      ]
+    },
+    {
+      "id": "silver",
+      "name": "Paket Silver",
+      "img": "scrub",
+      "items": [
+        "Full Body Massage",
+        "Scrub",
+        "Totok Wajah"
+      ],
+      "options": [
+        {
+          "dur": "2 jam",
+          "minutes": 120,
+          "price": 160000
+        },
+        {
+          "dur": "2,5 jam",
+          "minutes": 150,
+          "price": 175000
+        }
+      ]
+    },
+    {
+      "id": "titanium",
+      "name": "Paket Titanium",
+      "img": "kerokan",
+      "badge": "4 perawatan",
+      "items": [
+        "Full Body Massage",
+        "Scrub",
+        "Kerokan",
+        "Totok Wajah"
+      ],
+      "options": [
+        {
+          "dur": "2 jam",
+          "minutes": 120,
+          "price": 150000
+        },
+        {
+          "dur": "2,5 jam",
+          "minutes": 150,
+          "price": 175000
+        }
+      ]
+    },
+    {
+      "id": "kuningan",
+      "name": "Paket Kuningan",
+      "img": "back",
+      "badge": "Mulai 130rb",
+      "items": [
+        "Full Body Massage",
+        "Back Massage"
+      ],
+      "options": [
+        {
+          "dur": "1,5 jam",
+          "minutes": 90,
+          "price": 130000
+        },
+        {
+          "dur": "2 jam",
+          "minutes": 120,
+          "price": 150000
+        }
+      ]
+    },
+    {
+      "id": "keemasan",
+      "name": "Paket Keemasan",
+      "img": "head",
+      "badge": "Mulai 130rb",
+      "items": [
+        "Full Body Massage",
+        "Head Massage",
+        "Totok Wajah"
+      ],
+      "options": [
+        {
+          "dur": "1,5 jam",
+          "minutes": 90,
+          "price": 130000
+        },
+        {
+          "dur": "2 jam",
+          "minutes": 120,
+          "price": 150000
+        }
+      ]
+    },
+    {
+      "id": "berlian",
+      "name": "Paket Berlian",
+      "img": "reflexology",
+      "badge": "4 perawatan",
+      "items": [
+        "Full Body Massage",
+        "Refleksi Kaki",
+        "Totok Wajah",
+        "Masker"
+      ],
+      "options": [
+        {
+          "dur": "1,5 jam",
+          "minutes": 90,
+          "price": 160000
+        },
+        {
+          "dur": "2 jam",
+          "minutes": 120,
+          "price": 180000
+        },
+        {
+          "dur": "2,5 jam",
+          "minutes": 150,
+          "price": 200000
+        }
+      ]
+    }
   ],
   "family": [
-    { "id": "ibu-hamil", "name": "Paket Ibu Hamil", "img": "hamil", "forWho": "Untuk bunda yang sedang hamil", "free": true,
-      "options": [{ "dur": "1,5 jam", "minutes": 90, "what": "FBM 60 menit + FREE Totok Wajah 30 menit", "sub": "Durasi total 1,5 jam", "price": 140000 }] },
-    { "id": "ibu-nifas", "name": "Paket Ibu Nifas", "img": "nifas", "forWho": "Untuk bunda setelah melahirkan", "free": true,
+    {
+      "id": "ibu-hamil",
+      "name": "Paket Ibu Hamil",
+      "img": "hamil",
+      "forWho": "Untuk bunda yang sedang hamil",
+      "free": true,
       "options": [
-        { "dur": "1,5 jam", "minutes": 90, "what": "FBM 60 menit + FREE Totok Wajah 30 menit", "sub": "Durasi total 1,5 jam", "price": 140000 },
-        { "dur": "2 jam", "minutes": 120, "what": "FBM 90 menit + FREE Totok Wajah 30 menit", "sub": "Durasi total 2 jam", "price": 170000 }
-      ] },
-    { "id": "anak", "name": "Paket Khusus Anak", "img": "anak", "forWho": "Anak usia 3–10 tahun",
+        {
+          "dur": "1,5 jam",
+          "minutes": 90,
+          "what": "FBM 60 menit + FREE Totok Wajah 30 menit",
+          "sub": "Durasi total 1,5 jam",
+          "price": 140000
+        }
+      ]
+    },
+    {
+      "id": "ibu-nifas",
+      "name": "Paket Ibu Nifas",
+      "img": "nifas",
+      "forWho": "Untuk bunda setelah melahirkan",
+      "free": true,
       "options": [
-        { "dur": "30 menit", "minutes": 30, "what": "FBM 30 menit", "price": 60000 },
-        { "dur": "60 menit", "minutes": 60, "what": "FBM 60 menit", "price": 80000 }
-      ] },
-    { "id": "bayi", "name": "Paket Bayi", "img": "bayi", "forWho": "Pijat lembut untuk si kecil",
-      "options": [{ "dur": "30 menit", "minutes": 30, "what": "FBM 30 menit", "price": 50000 }] }
+        {
+          "dur": "1,5 jam",
+          "minutes": 90,
+          "what": "FBM 60 menit + FREE Totok Wajah 30 menit",
+          "sub": "Durasi total 1,5 jam",
+          "price": 140000
+        },
+        {
+          "dur": "2 jam",
+          "minutes": 120,
+          "what": "FBM 90 menit + FREE Totok Wajah 30 menit",
+          "sub": "Durasi total 2 jam",
+          "price": 170000
+        }
+      ]
+    },
+    {
+      "id": "anak",
+      "name": "Paket Khusus Anak",
+      "img": "anak",
+      "forWho": "Anak usia 3–10 tahun",
+      "options": [
+        {
+          "dur": "30 menit",
+          "minutes": 30,
+          "what": "FBM 30 menit",
+          "price": 60000
+        },
+        {
+          "dur": "60 menit",
+          "minutes": 60,
+          "what": "FBM 60 menit",
+          "price": 80000
+        }
+      ]
+    },
+    {
+      "id": "bayi",
+      "name": "Paket Bayi",
+      "img": "bayi",
+      "forWho": "Pijat lembut untuk si kecil",
+      "options": [
+        {
+          "dur": "30 menit",
+          "minutes": 30,
+          "what": "FBM 30 menit",
+          "price": 50000
+        }
+      ]
+    }
   ],
   "faq": [
-    { "q": "Apa itu AUREA Home Spa?",
-      "a": "AUREA Home Spa (AUREA Homecare Massage) adalah layanan pijat dan spa panggilan: terapis datang ke rumah kakak. Pilihannya mulai dari Full Body Massage, paket Signature yang menggabungkan pijat dengan scrub, totok wajah, masker, refleksi kaki, head massage, back massage atau kerokan, sampai paket khusus ibu hamil, ibu nifas, anak, dan bayi." },
-    { "q": "Berapa harga pijat panggilan di AUREA Home Spa?",
-      "a": "Harga paket mulai Rp50.000 (Paket Bayi, FBM 30 menit) sampai Rp200.000 (paket Signature 2,5 jam). Promo Full Body Massage Rp100.000. Paket Signature Rp130.000–Rp200.000, Paket Ibu Hamil Rp140.000, Paket Ibu Nifas Rp140.000–Rp170.000, Paket Khusus Anak Rp60.000–Rp80.000. Harga belum termasuk biaya transport terapis." },
-    { "q": "Pijatnya di mana? Saya harus datang ke tempat?",
-      "a": "Tidak perlu. Terapis AUREA yang datang ke tempat kakak. Setelah reservasi dikonfirmasi, kakak cukup share lokasi Google Maps supaya terapis mudah menuju lokasi." },
-    { "q": "Bagaimana cara reservasi?",
-      "a": "Chat admin di WhatsApp 0813-9352-322 atau isi form reservasi di halaman ini. Admin akan mengirim konfirmasi berisi paket, durasi, terapis, jadwal, harga paket, biaya transport, dan total. Kalau sudah sesuai, kakak share lokasi Google Maps." },
-    { "q": "Apakah ada biaya transport?",
-      "a": "Ya. Biaya transport terapis dicantumkan terpisah di konfirmasi reservasi, bersama harga paket dan totalnya, jadi kakak sudah tahu total biaya sebelum terapis berangkat." },
-    { "q": "Apakah area saya bisa dilayani?",
-      "a": "Paling cepat langsung tanyakan ke admin via WhatsApp dengan menyebutkan alamat atau area kakak. Admin akan menginfokan ketersediaannya." },
-    { "q": "FBM itu apa?",
-      "a": "FBM adalah singkatan dari Full Body Massage atau pijat seluruh tubuh. Semua paket AUREA berbasis FBM, lalu dikombinasikan dengan perawatan lain sesuai paketnya." },
-    { "q": "Tekanan pijatnya bisa diatur?",
-      "a": "Bisa. Sampaikan preferensi kakak (lembut, sedang, atau kuat) saat reservasi maupun saat dipijat. Kalau belum yakin, pilih “menyesuaikan”." },
-    { "q": "Apa beda Paket Ibu Hamil dan Paket Ibu Nifas?",
-      "a": "Paket Ibu Hamil: FBM 60 menit + FREE Totok Wajah 30 menit (total 1,5 jam), Rp140.000. Paket Ibu Nifas ada dua pilihan: FBM 60 menit + FREE Totok Wajah 30 menit (1,5 jam) Rp140.000, atau FBM 90 menit + FREE Totok Wajah 30 menit (2 jam) Rp170.000." },
-    { "q": "Anak usia berapa yang bisa dipijat?",
-      "a": "Paket Khusus Anak untuk usia 3–10 tahun: FBM 30 menit Rp60.000 atau FBM 60 menit Rp80.000. Untuk bayi ada Paket Bayi: FBM 30 menit Rp50.000." },
-    { "q": "Bagaimana kalau saya belum tahu mau paket apa?",
-      "a": "Ceritakan keluhan atau kebutuhan kakak ke admin via WhatsApp. Admin akan bantu memilihkan paket dan durasi yang pas." }
+    {
+      "q": "Apa itu AUREA Home Spa?",
+      "a": "AUREA Home Spa (AUREA Homecare Massage) adalah layanan pijat dan spa panggilan: terapis datang ke rumah kakak. Pilihannya mulai dari Full Body Massage, paket Signature yang menggabungkan pijat dengan scrub, totok wajah, masker, refleksi kaki, head massage, back massage atau kerokan, sampai paket khusus ibu hamil, ibu nifas, anak, dan bayi."
+    },
+    {
+      "q": "Berapa harga pijat panggilan di AUREA Home Spa?",
+      "a": "Harga paket mulai Rp50.000 (Paket Bayi, FBM 30 menit) sampai Rp200.000 (paket Signature 2,5 jam). Promo Full Body Massage Rp100.000. Paket Signature Rp130.000–Rp200.000, Paket Ibu Hamil Rp140.000, Paket Ibu Nifas Rp140.000–Rp170.000, Paket Khusus Anak Rp60.000–Rp80.000. Harga belum termasuk biaya transport terapis."
+    },
+    {
+      "q": "Pijatnya di mana? Saya harus datang ke tempat?",
+      "a": "Tidak perlu. Terapis AUREA yang datang ke tempat kakak. Setelah reservasi dikonfirmasi, kakak cukup share lokasi Google Maps supaya terapis mudah menuju lokasi."
+    },
+    {
+      "q": "Bagaimana cara reservasi?",
+      "a": "Chat admin di WhatsApp 0813-9352-322 atau isi form reservasi di halaman ini. Admin akan mengirim konfirmasi berisi paket, durasi, terapis, jadwal, harga paket, biaya transport, dan total. Kalau sudah sesuai, kakak share lokasi Google Maps."
+    },
+    {
+      "q": "Apakah ada biaya transport?",
+      "a": "Ya. Biaya transport terapis dicantumkan terpisah di konfirmasi reservasi, bersama harga paket dan totalnya, jadi kakak sudah tahu total biaya sebelum terapis berangkat."
+    },
+    {
+      "q": "Apakah area saya bisa dilayani?",
+      "a": "Paling cepat langsung tanyakan ke admin via WhatsApp dengan menyebutkan alamat atau area kakak. Admin akan menginfokan ketersediaannya."
+    },
+    {
+      "q": "FBM itu apa?",
+      "a": "FBM adalah singkatan dari Full Body Massage atau pijat seluruh tubuh. Semua paket AUREA berbasis FBM, lalu dikombinasikan dengan perawatan lain sesuai paketnya."
+    },
+    {
+      "q": "Tekanan pijatnya bisa diatur?",
+      "a": "Bisa. Sampaikan preferensi kakak (lembut, sedang, atau kuat) saat reservasi maupun saat dipijat. Kalau belum yakin, pilih “menyesuaikan”."
+    },
+    {
+      "q": "Apa beda Paket Ibu Hamil dan Paket Ibu Nifas?",
+      "a": "Paket Ibu Hamil: FBM 60 menit + FREE Totok Wajah 30 menit (total 1,5 jam), Rp140.000. Paket Ibu Nifas ada dua pilihan: FBM 60 menit + FREE Totok Wajah 30 menit (1,5 jam) Rp140.000, atau FBM 90 menit + FREE Totok Wajah 30 menit (2 jam) Rp170.000."
+    },
+    {
+      "q": "Anak usia berapa yang bisa dipijat?",
+      "a": "Paket Khusus Anak untuk usia 3–10 tahun: FBM 30 menit Rp60.000 atau FBM 60 menit Rp80.000. Untuk bayi ada Paket Bayi: FBM 30 menit Rp50.000."
+    },
+    {
+      "q": "Bagaimana kalau saya belum tahu mau paket apa?",
+      "a": "Ceritakan keluhan atau kebutuhan kakak ke admin via WhatsApp. Admin akan bantu memilihkan paket dan durasi yang pas."
+    }
   ]
 }
