@@ -53,13 +53,17 @@
     try { sessionStorage.setItem(ATTR_KEY, JSON.stringify(a)); } catch (e) { /* ignore */ }
   })();
 
-  /* ---------------- analytics events for GTM / GA4 (no personal data) ---------------- */
+  /* ---------------- analytics events for the Google tag / GA4 (no personal data) ----------------
+     GTM-KQ7B4RQN is a Google tag: it sends gtag('event', ...) commands to GA4 (G-CHB9DXEH06).
+     Plain dataLayer.push({event: ...}) objects are NOT forwarded by a Google tag. */
   function dl(eventName, params) {
     try {
-      window.dataLayer = window.dataLayer || [];
-      var o = { event: eventName };
-      for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) o[k] = params[k];
-      window.dataLayer.push(o);
+      if (typeof window.gtag === "function") {
+        window.gtag("event", eventName, params || {});
+      } else {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(["event", eventName, params || {}]);
+      }
     } catch (e) { /* analytics must never break the page */ }
   }
 
