@@ -1,0 +1,11 @@
+# secrets & generated config (never commit)
+.secrets/
+public/app/config.php
+*.sqlite
+
+# local tooling
+.claude/settings.local.json
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

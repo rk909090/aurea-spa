@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "aurea-php",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["-S", "127.0.0.1:8088", "-t", "public"],
+      "env": { "AUREA_CONFIG": "C:/RK-Claude/Aurea-Homecare/.secrets/config.dev.php" },
+      "port": 8088
+    }
+  ]
+}
