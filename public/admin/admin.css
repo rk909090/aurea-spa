@@ -99,3 +99,7 @@ table.leads tr.st-batal { opacity: .6; }
   table.leads tr.st-baru td:first-child { box-shadow: none; }
   table.leads tr.st-baru { border-left: 3px solid var(--warn); }
 }
+.delete-form { margin-top: 8px; }
+.linkish.danger { color: var(--bad); font-size: .8rem; text-decoration: underline; }
+.setup-card { text-align: left; }
+.setup-card h1 { text-align: center; }

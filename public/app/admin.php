@@ -147,7 +147,7 @@ function admin_header(string $title, ?array $admin = null): void
   <meta name="robots" content="noindex, nofollow">
   <title><?= e($title) ?> · Admin AUREA</title>
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/admin/admin.css?v=3">
+  <link rel="stylesheet" href="/admin/admin.css?v=4">
 </head>
 <body class="<?= $admin ? 'is-auth' : 'is-guest' ?>">
 <?php if ($admin): ?>
@@ -168,5 +168,5 @@ function admin_header(string $title, ?array $admin = null): void
 
 function admin_footer(): void
 {
-    echo "\n</main>\n</body>\n</html>\n";
+    echo "\n</main>\n<script src=\"/admin/admin.js?v=1\" defer></script>\n</body>\n</html>\n";
 }

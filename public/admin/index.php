@@ -139,6 +139,12 @@ admin_header('Leads', $admin);
             <textarea name="admin_note" rows="2" maxlength="500" placeholder="Catatan admin (mis. terapis, total, transport)"><?= e($r['admin_note']) ?></textarea>
             <button class="btn btn-sm" type="submit">Simpan</button>
           </form>
+          <form method="post" action="/admin/delete.php" class="delete-form" data-confirm="Hapus permanen lead #<?= (int)$r['id'] ?> (<?= e($r['nama']) ?>)? Data tidak bisa dikembalikan.">
+            <?= csrf_field() ?>
+            <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+            <input type="hidden" name="back" value="<?= e($qs(['page' => $page])) ?>">
+            <button class="linkish danger" type="submit">Hapus lead</button>
+          </form>
         </td>
       </tr>
     <?php endforeach; ?>

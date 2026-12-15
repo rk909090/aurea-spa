@@ -16,7 +16,7 @@ public/                web root (dideploy ke public_html)
   assets/              css, js, gambar (WebP)
   api/lead.php         POST lead dari form → MySQL
   api/click.php        hitung klik tombol WhatsApp (tanpa data pribadi)
-  admin/               login, dashboard leads, ubah status, ekspor CSV, ganti password
+  admin/               login, dashboard leads, ubah status, hapus lead, ekspor CSV, ganti password
   app/                 kode PHP privat + config (diblokir .htaccess)
 tools/                 build, generator gambar (OpenRouter), optimasi gambar, config
 source-img/            gambar mentah hasil generate (GPT Image 2.5 Sunburst)
@@ -44,8 +44,9 @@ AUREA_CONFIG=$PWD/.secrets/config.dev.php php -S 127.0.0.1:8088 -t public   # SQ
 - `public/app/config.php` (kredensial DB, secret) dibuat oleh `tools/make_config.py`
   dan **tidak** ada di repo; ikut terunggah saat deploy dari komputer lokal.
 - Tabel MySQL dibuat otomatis saat pertama kali dipakai.
-- Admin pertama dibuat sekali lewat `admin/setup.php` (butuh `setup_token` dari config);
-  setelah ada admin, halaman itu selalu 404.
+- Admin pertama dibuat sekali lewat form di `https://aureaspa.my.id/admin/setup.php`
+  (butuh kode setup dari `.secrets/ADMIN-SETUP.txt`; username & password dipilih sendiri).
+  Setelah ada admin, halaman itu selalu 404.
 
 ## Keamanan
 
