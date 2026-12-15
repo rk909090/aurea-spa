@@ -216,6 +216,19 @@
 
     form.addEventListener("input", function (e) { if (e.target.classList) e.target.classList.remove("invalid"); });
 
+    // Nomor WhatsApp: hanya angka (tempel "+62 812-…" jadi "62812…"), posisi kursor dijaga.
+    var waInput = form.elements.whatsapp;
+    if (waInput) {
+      waInput.addEventListener("input", function () {
+        var v = waInput.value;
+        if (!/\D/.test(v) && v.length <= 15) return;
+        var pos = waInput.selectionStart || v.length;
+        var before = v.slice(0, pos).replace(/\D/g, "").length;
+        waInput.value = v.replace(/\D/g, "").slice(0, 15);
+        try { waInput.setSelectionRange(before, before); } catch (err) {}
+      });
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var f = form.elements;
